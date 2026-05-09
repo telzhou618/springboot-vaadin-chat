@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.ai;
 
 
 import com.vaadin.flow.component.Composite;
@@ -17,7 +17,6 @@ import java.util.UUID;
 @PageTitle("Chat Bot")
 @RouteAlias(value = "", layout = MainLayout.class)
 @Route(value = "chat-bot", layout = MainLayout.class)
-//@Menu(order = 0, icon = LineAwesomeIconUrl.ROBOT_SOLID)
 public class ChatBotView extends Composite<VerticalLayout> {
 
     private final ChatService chatService;

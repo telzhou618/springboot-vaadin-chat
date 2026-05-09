@@ -1,7 +1,6 @@
-package com.example.demo;
+package com.example.demo.ai;
 
 
-import com.example.demo.tools.WeatherTools;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
