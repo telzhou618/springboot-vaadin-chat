@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: springboot-vaadin-demo
+  ai:
+    dashscope:
+      api-key: ${YOKA_DASHSCOPE_API_KEY:demo-key}
+      chat:
+        model: qwen-plus
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: info
+    org.springframework.ai: debug
+    com.example.demo: debug
