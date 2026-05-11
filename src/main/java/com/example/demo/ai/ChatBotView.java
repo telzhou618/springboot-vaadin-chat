@@ -10,6 +10,7 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.*;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -46,11 +47,32 @@ public class ChatBotView extends Composite<VerticalLayout> implements BeforeEnte
 
 
     private void loadChat() {
-        messageList.setItems(List.of());
+        List<MessageListItem> items = new ArrayList<>();
+
+        // 加载历史消息
+        List<Message> historyMessages = chatService.getHistoryMessages(chatId);
+        for (Message msg : historyMessages) {
+            MessageListItem item = new MessageListItem(
+                    msg.getContent(),
+                    msg.getTimestamp(),
+                    msg.getSender()
+            );
+            item.setUserColorIndex("User".equals(msg.getSender()) ? 0 : 1);
+            items.add(item);
+        }
+
+        // 设置消息列表
+        messageList.setItems(items);
         messageInput.focus();
         messageInput.getElement()
                 .setProperty("value", "");
-        addWelcomeMessage();
+
+        // 只在没有历史消息时显示欢迎信息
+        if (historyMessages.isEmpty()) {
+            addWelcomeMessage();
+        }
+
+        scrollToBottom();
     }
 
     private void scrollToBottom() {
