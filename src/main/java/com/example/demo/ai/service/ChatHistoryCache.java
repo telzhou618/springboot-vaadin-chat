@@ -1,6 +1,8 @@
-package com.example.demo.ai;
+package com.example.demo.ai.service;
 
 import cn.hutool.core.util.StrUtil;
+import com.example.demo.ai.data.ChatSession;
+import com.example.demo.ai.data.Message;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;

@@ -1,4 +1,4 @@
-package com.example.demo.ai;
+package com.example.demo.ai.tools;
 
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;

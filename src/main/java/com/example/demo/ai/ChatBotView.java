@@ -1,6 +1,8 @@
 package com.example.demo.ai;
 
 
+import com.example.demo.ai.data.Message;
+import com.example.demo.ai.service.ChatService;
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.messages.MessageInput;
 import com.vaadin.flow.component.messages.MessageList;
@@ -83,7 +85,7 @@ public class ChatBotView extends Composite<VerticalLayout> implements BeforeEnte
 
     private void addWelcomeMessage() {
         MessageListItem welcome = new MessageListItem(
-                "【" + chatId + "】你好！我是智能助手，请问有什么可以帮您？",
+                "你好！我是智能助手，请问有什么可以帮您？",
                 Instant.now(),
                 "Bot"
         );

@@ -1,5 +1,6 @@
-package com.example.demo.ai;
+package com.example.demo.ai.service;
 
+import com.example.demo.ai.data.ChatSession;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -1,5 +1,7 @@
 package com.example.demo.ai;
 
+import com.example.demo.ai.data.ChatSession;
+import com.example.demo.ai.service.ChatSessionService;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.button.Button;

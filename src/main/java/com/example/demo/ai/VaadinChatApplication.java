@@ -10,9 +10,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @PageTitle("AI in Vaadin")
 @SpringBootApplication
 @Push
-public class VaadinDemoApplication implements AppShellConfigurator {
+public class VaadinChatApplication implements AppShellConfigurator {
 
     public static void main(String[] args) {
-        SpringApplication.run(VaadinDemoApplication.class, args);
+        SpringApplication.run(VaadinChatApplication.class, args);
     }
 }

@@ -1,4 +1,4 @@
-package com.example.demo.ai;
+package com.example.demo.ai.data;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
