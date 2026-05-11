@@ -7,42 +7,50 @@ import com.vaadin.flow.component.messages.MessageList;
 import com.vaadin.flow.component.messages.MessageListItem;
 import com.vaadin.flow.component.orderedlayout.Scroller;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.router.PageTitle;
-import com.vaadin.flow.router.Route;
-import com.vaadin.flow.router.RouteAlias;
+import com.vaadin.flow.router.*;
 
 import java.time.Instant;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @PageTitle("Chat Bot")
 @RouteAlias(value = "", layout = MainLayout.class)
 @Route(value = "chat-bot", layout = MainLayout.class)
-public class ChatBotView extends Composite<VerticalLayout> {
+public class ChatBotView extends Composite<VerticalLayout> implements BeforeEnterObserver, AfterNavigationObserver {
 
     private final ChatService chatService;
     private final MessageList messageList;
     private final Scroller scroller;
     private final MessageInput messageInput;
-    private final String chatId = UUID.randomUUID().toString();
+    private String chatId = UUID.randomUUID().toString();
 
     public ChatBotView(ChatService chatService) {
         this.chatService = chatService;
-
         //Create a scrolling MessageList
+        scroller = new Scroller();
+        scroller.setSizeFull();
+
         messageList = new MessageList();
         messageList.setMarkdown(true);
-        scroller = new Scroller(messageList);
-        scroller.setSizeFull();
-        getContent().addAndExpand(scroller);
-
-        addWelcomeMessage();
+        scroller.setContent(messageList);
 
         //create a MessageInput and set a submit-listener
         messageInput = new MessageInput();
         messageInput.addSubmitListener(this::onSubmit);
         messageInput.setWidthFull();
 
+        getContent().addAndExpand(scroller);
         getContent().add(messageInput);
+    }
+
+
+    private void loadChat() {
+        messageList.setItems(List.of());
+        messageInput.focus();
+        messageInput.getElement()
+                .setProperty("value", "");
+        addWelcomeMessage();
     }
 
     private void scrollToBottom() {
@@ -53,7 +61,7 @@ public class ChatBotView extends Composite<VerticalLayout> {
 
     private void addWelcomeMessage() {
         MessageListItem welcome = new MessageListItem(
-                "你好！我是智能助手，请问有什么可以帮您？",
+                "【" + chatId + "】你好！我是智能助手，请问有什么可以帮您？",
                 Instant.now(),
                 "Bot"
         );
@@ -94,5 +102,22 @@ public class ChatBotView extends Composite<VerticalLayout> {
                         );
                     });
         });
+    }
+
+    @Override
+    public void beforeEnter(BeforeEnterEvent event) {
+        Location location = event.getLocation();
+        QueryParameters queryParameters = location.getQueryParameters();
+        Map<String, List<String>> parameters = queryParameters.getParameters();
+        String chatId = parameters.getOrDefault("chatId", List.of(""))
+                .get(0);
+        if (chatId != null && !chatId.isEmpty()) {
+            this.chatId = chatId;
+        }
+    }
+
+    @Override
+    public void afterNavigation(AfterNavigationEvent afterNavigationEvent) {
+        loadChat();
     }
 }

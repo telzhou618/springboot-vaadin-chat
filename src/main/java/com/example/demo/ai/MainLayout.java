@@ -31,7 +31,7 @@ public class MainLayout extends AppLayout {
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
 
         Button button = new Button("新建会话", e -> {
-            getUI().ifPresent(ui -> ui.navigate("chat-bot?sessionId=" + UUID.randomUUID()));
+            getUI().ifPresent(ui -> ui.navigate("chat-bot?chatId=" + UUID.randomUUID()));
         });
         button.setWidthFull();
 
