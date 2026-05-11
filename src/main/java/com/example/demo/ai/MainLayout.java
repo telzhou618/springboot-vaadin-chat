@@ -1,6 +1,5 @@
 package com.example.demo.ai;
 
-import cn.hutool.core.util.StrUtil;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.button.Button;
@@ -16,8 +15,10 @@ import java.util.Map;
 import java.util.UUID;
 
 public class MainLayout extends AppLayout {
+    private final ChatSessionService chatSessionService;
 
-    public MainLayout() {
+    public MainLayout(ChatSessionService chatSessionService) {
+        this.chatSessionService = chatSessionService;
         // 1. 顶部导航栏
         DrawerToggle toggle = new DrawerToggle();  // 侧边栏开关按钮
         H1 title = new H1("Ai聊天");
@@ -34,6 +35,7 @@ public class MainLayout extends AppLayout {
         var layout = new VerticalLayout();
         layout.setWidthFull();
         layout.setAlignItems(FlexComponent.Alignment.CENTER);
+
         // 新建会话
         Button button = new Button("新建会话", e -> {
             getUI().ifPresent(ui -> ui.navigate("chat-bot?chatId=" + UUID.randomUUID()));
@@ -44,12 +46,11 @@ public class MainLayout extends AppLayout {
         // 会话历史
         Scroller scroller = new Scroller();
         scroller.setWidthFull();
-        List<RouterLink> routerLinks = getChatHistory().stream().map(h -> {
-            h = StrUtil.maxLength(h, 10);
-            RouterLink link = new RouterLink(h, ChatBotView.class);
+        List<RouterLink> routerLinks = getChatHistory().stream().map(session -> {
+            RouterLink link = new RouterLink(session.getTitle(), ChatBotView.class);
             link.setQueryParameters(
                     QueryParameters.simple(
-                            Map.of("chatId", UUID.randomUUID().toString())
+                            Map.of("chatId", session.getChatId())
                     ));
             return link;
         }).toList();
@@ -58,11 +59,7 @@ public class MainLayout extends AppLayout {
         return layout;
     }
 
-    private List<String> getChatHistory() {
-        return List.of("如何学习 java",
-                "中国未来人后发展趋势如何",
-                "如何成为一名优秀的程序员",
-                "Python 编程从入门"
-        );
+    private List<ChatSession> getChatHistory() {
+        return chatSessionService.getAllSessions();
     }
 }

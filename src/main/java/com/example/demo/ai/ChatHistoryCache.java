@@ -1,15 +1,22 @@
 package com.example.demo.ai;
 
+import cn.hutool.core.util.StrUtil;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.stream.Collectors;
 
 @Component
 public class ChatHistoryCache {
     private static final int MAX_MESSAGES_PER_CHAT = 20;
     private final Map<String, List<Message>> chatHistories = new ConcurrentHashMap<>();
+    private final Map<String, ChatSession> chatSessions = new ConcurrentHashMap<>();
 
     /**
      * 添加消息到指定chatId的历史记录
@@ -18,6 +25,13 @@ public class ChatHistoryCache {
         chatHistories
                 .computeIfAbsent(chatId, k -> new CopyOnWriteArrayList<>())
                 .add(message);
+
+        // 如果这是该会话的第一条用户消息，保存为会话标题
+        if ("User".equals(message.getSender()) &&
+                !chatSessions.containsKey(chatId)) {
+            String title = StrUtil.maxLength(message.getContent(), 10);
+            chatSessions.put(chatId, new ChatSession(chatId, title, Instant.now()));
+        }
 
         // 保持只有最近20条消息
         List<Message> messages = chatHistories.get(chatId);
@@ -52,5 +66,21 @@ public class ChatHistoryCache {
      */
     public void clearChat(String chatId) {
         chatHistories.remove(chatId);
+    }
+
+    /**
+     * 获取所有会话列表（按创建时间倒序）
+     */
+    public List<ChatSession> getChatSessions() {
+        return chatSessions.values().stream()
+                .sorted((s1, s2) -> s2.getCreatedAt().compareTo(s1.getCreatedAt()))
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * 获取指定chatId的会话信息
+     */
+    public ChatSession getChatSession(String chatId) {
+        return chatSessions.get(chatId);
     }
 }
