@@ -23,7 +23,7 @@ public class MainLayout extends AppLayout {
         this.chatSessionService = chatSessionService;
         // 1. 顶部导航栏
         DrawerToggle toggle = new DrawerToggle();  // 侧边栏开关按钮
-        H1 title = new H1("Ai聊天");
+        H1 title = new H1("智能助手");
         title.getStyle().set("font-size", "var(--lumo-font-size-l)")
                 .set("margin", "0");
         addToNavbar(toggle, title);

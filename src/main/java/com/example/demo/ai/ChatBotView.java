@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-@PageTitle("Chat Bot")
+@PageTitle("智能助手")
 @RouteAlias(value = "", layout = MainLayout.class)
 @Route(value = "chat-bot", layout = MainLayout.class)
 public class ChatBotView extends Composite<VerticalLayout> implements BeforeEnterObserver, AfterNavigationObserver {

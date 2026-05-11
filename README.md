@@ -44,7 +44,7 @@ spring:
 ### 启动应用
 
 ```bash
-cd springboot-vaadin-demo
+cd springboot-vaadin-chat
 mvn spring-boot:run
 ```
 

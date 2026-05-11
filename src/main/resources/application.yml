@@ -1,6 +1,6 @@
 spring:
   application:
-    name: springboot-vaadin-demo
+    name: springboot-vaadin-chat
   ai:
     dashscope:
       api-key: ${YOKA_DASHSCOPE_API_KEY:demo-key}
