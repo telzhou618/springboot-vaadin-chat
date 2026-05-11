@@ -54,15 +54,18 @@ mvn spring-boot:run
 
 ```
 src/main/java/com/example/demo/ai/
-├── VaadinDemoApplication.java      # Spring Boot 主程序
+├── VaadinChatApplication.java       # Spring Boot 主程序
 ├── ChatBotView.java                 # 聊天界面（Vaadin View）
-├── ChatService.java                 # AI 聊天服务
-├── MainLayout.java                  # 应用布局（导航栏 + 侧边栏）
-├── WeatherTools.java                # AI 工具示例
-├── Message.java                     # 消息数据模型
-├── ChatSession.java                 # 会话数据模型
-├── ChatHistoryCache.java            # 聊天记录缓存
-└── ChatSessionService.java          # 会话管理服务
+├── MainLayout.java                  # 应用布局
+├── data/
+│   ├── Message.java                 # 消息数据模型
+│   └── ChatSession.java             # 会话数据模型
+├── service/
+│   ├── ChatService.java             # AI 聊天服务
+│   ├── ChatHistoryCache.java        # 聊天记录缓存
+│   └── ChatSessionService.java      # 会话管理服务
+└── tools/
+    └── WeatherTools.java            # AI 工具示例
 ```
 
 ## 核心功能说明
