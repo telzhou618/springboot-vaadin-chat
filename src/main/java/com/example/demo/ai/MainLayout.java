@@ -59,6 +59,10 @@ public class MainLayout extends AppLayout {
     }
 
     private List<String> getChatHistory() {
-        return List.of("如何学习 java", "中国未来人后发展趋势如何", "如何成为一名优秀的程序员");
+        return List.of("如何学习 java",
+                "中国未来人后发展趋势如何",
+                "如何成为一名优秀的程序员",
+                "Python 编程从入门"
+        );
     }
 }
